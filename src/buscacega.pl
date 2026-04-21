@@ -1,4 +1,4 @@
-# caminho("Cidade Origem", "Cidade Destino", "Distância Real", "Distância em linha Reta", "Pedágio")
+# trecho("Cidade Origem", "Cidade Destino", "Distância Real", "Distância em linha Reta", "Pedágio")
 
 
 # caminho_cegoBPBackward(Origem, Destino, Caminho, CustoMedio, CustoTotal, DistanciaTotal)
