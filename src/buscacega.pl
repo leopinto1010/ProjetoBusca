@@ -1,7 +1,7 @@
 # trecho("Cidade Origem", "Cidade Destino", "Distância Real", "Distância em linha Reta", "Pedágio")
 
 
-# caminho_cegoBPBackward(Origem, Destino, Caminho, CustoMedio, CustoTotal, DistanciaTotal)
+# caminho_cegoBPBackward(Origem, Destino, Caminho, CustoMedioPorKM, CustoTotal, DistanciaTotal)
 # pertence(E, [E|_]):-!.
 # pertence(E,[_|T]):-
 #     pertence(E,T).
