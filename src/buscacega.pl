@@ -1,4 +1,4 @@
-# caminho("Cidade Origem", "Cidade Destino", "Distância", "Distância em linha Reta", "Pedágio")
+# caminho("Cidade Origem", "Cidade Destino", "Distância Real", "Distância em linha Reta", "Pedágio")
 
 
 # caminho_cegoBPBackward(Origem, Destino, Caminho, CustoMedio, CustoTotal, DistanciaTotal)
@@ -10,3 +10,6 @@
 
 
 # A*
+
+
+# caminho("São José do Rio Preto", "José Bonifácio", 50.1, procurar, 10.1)
