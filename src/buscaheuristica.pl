@@ -437,7 +437,6 @@ busca([nodo(_, CG_Final, Destino, CaminhoAteAqui)| _], Destino, _, _, CaminhoAte
 % LOOP DE EXPANSÃO %=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 busca([nodo(_, CG, Atual, CaminhoAteAqui)|RestoFila], Destino, CustoMedioKm, Visitados, CaminhoFinal, CustoFinal):-
     
-    % garante que um nodo ja visitado nao sera expandido (VÍRGULA AQUI EM VEZ DE PONTO)
     not(pertence1(Atual, Visitados)), 
 
     % encontrar todos os vizinhos validos do nodo atual
