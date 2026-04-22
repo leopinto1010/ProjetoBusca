@@ -9,8 +9,9 @@
 % Trabalho 01
 % Busca Heurística - A*
 % a_estrela("Origem", "Destino", CustoMedioKm, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal).
-% exemplo: a_estrela("São José do Rio Preto", "Ribeirão Preto", 1.20, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal).
-
+% exemplo: ?a_estrela("São José do Rio Preto", "Ribeirão Preto", 1.20, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal).
+%
+% Para rodar, utilize: https://swish.swi-prolog.org/
 % =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 %   DEFINIÇÃO DE REGRAS - TRECHO
 % =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
@@ -88,6 +89,86 @@ trecho("Barrinha", "Ribeirão Preto", 38.498, 9.1).
 trecho("Ribeirão Preto", "Dumont", 20.996, 0.0).
 
 trecho("Dumont", "Pradópolis", 17.766, 0.0).
+
+% =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+%   CAMINHOS INVERSOS (VOLTA)
+%   respeitando a assimetria de distância e pedágio
+% =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
+trecho("José Bonifácio", "São José do Rio Preto", 49.641, 10.1).
+trecho("Uchoa", "São José do Rio Preto", 31.545, 0.0).
+trecho("Olímpia", "São José do Rio Preto", 55.083, 0.0).
+
+trecho("Novo Horizonte", "José Bonifácio", 71.914, 0.0).
+
+trecho("José Bonifácio", "Uchoa", 74.734, 10.1).
+trecho("Novo Horizonte", "Uchoa", 62.855, 0.0).
+trecho("Catanduva", "Uchoa", 36.311, 19.0).
+trecho("Tabapuã", "Uchoa", 18.636, 4.1).
+
+trecho("Tabapuã", "Olímpia", 30.905, 0.0).
+trecho("Severínia", "Olímpia", 19.117, 0.0).
+
+trecho("Borborema", "Novo Horizonte", 27.49, 0.0).
+
+trecho("Itajobi", "Catanduva", 23.041, 0.0).
+trecho("Matão", "Catanduva", 87.239, 13.2).
+trecho("Taquaritinga", "Catanduva", 71.0, 13.2).
+trecho("Vista Alegre do Alto", "Catanduva", 48.43, 12.3).
+
+trecho("Catanduva", "Tabapuã", 26.753, 0.0).
+trecho("Palmares Paulista", "Tabapuã", 30.219, 0.0).
+
+trecho("Tabapuã", "Severínia", 42.333, 0.0).
+trecho("Palmares Paulista", "Severínia", 54.326, 0.0).
+trecho("Bebedouro", "Severínia", 37.762, 0.0).
+
+trecho("Ibitinga", "Borborema", 34.301, 0.0).
+
+trecho("Novo Horizonte", "Itajobi", 27.301, 0.0).
+
+trecho("Ibitinga", "Matão", 80.341, 0.0).
+trecho("Araraquara", "Matão", 34.084, 21.9).
+
+trecho("Itápolis", "Taquaritinga", 43.028, 9.4).
+trecho("Matão", "Taquaritinga", 36.256, 0.0).
+
+trecho("Matão", "Vista Alegre do Alto", 71.453, 7.5).
+trecho("Taquaritinga", "Vista Alegre do Alto", 38.881, 7.5).
+trecho("Monte Alto", "Vista Alegre do Alto", 19.51, 7.5).
+
+trecho("Catanduva", "Palmares Paulista", 21.256, 0.0).
+trecho("Vista Alegre do Alto", "Palmares Paulista", 27.405, 12.3).
+
+trecho("Palmares Paulista", "Bebedouro", 39.565, 12.3).
+trecho("Vista Alegre do Alto", "Bebedouro", 42.422, 0.0).
+trecho("Jaboticabal", "Bebedouro", 47.573, 9.8).
+trecho("Barrinha", "Bebedouro", 67.664, 26.7).
+trecho("Ribeirão Preto", "Bebedouro", 80.759, 20.7).
+
+trecho("Araraquara", "Ibitinga", 73.576, 21.9).
+
+trecho("Borborema", "Itápolis", 35.415, 0.0).
+trecho("Ibitinga", "Itápolis", 21.209, 0.0).
+trecho("Matão", "Itápolis", 59.026, 9.4).
+
+trecho("Taquaritinga", "Monte Alto", 25.711, 0.0).
+trecho("Jaboticabal", "Monte Alto", 21.726, 0.0).
+
+trecho("Taquaritinga", "Jaboticabal", 30.324, 0.0).
+trecho("Pradópolis", "Jaboticabal", 31.566, 0.0).
+
+trecho("Jaboticabal", "Barrinha", 21.627, 16.9).
+trecho("Ribeirão Preto", "Barrinha", 40.066, 9.1).
+
+trecho("Dumont", "Ribeirão Preto", 21.607, 49.1).
+
+trecho("Pradópolis", "Dumont", 18.941, 0.0).
+
+% =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+%   CAMINHOS LINHA RETA
+% =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
 % 1. origem: São José do Rio Preto
 fato_linha_reta("São José do Rio Preto", "José Bonifácio", 41.33).
 fato_linha_reta("São José do Rio Preto", "Uchoa", 26.45).
