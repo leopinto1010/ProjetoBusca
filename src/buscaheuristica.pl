@@ -15,6 +15,7 @@
 trecho("São José do Rio Preto", "José Bonifácio", 50.119, 10.1).
 trecho("São José do Rio Preto", "Uchoa", 31.728, 0.0).
 trecho("São José do Rio Preto", "Olímpia", 54.018, 0.0).
+% trecho("São José do Rio Preto", "Catanduva", 58.804, 19.0).
 
 trecho("José Bonifácio", "Novo Horizonte", 71.656, 0.0).
 
@@ -32,6 +33,7 @@ trecho("Catanduva", "Itajobi", 22.549, 0.0).
 trecho("Catanduva", "Matão", 86.659, 13.2).
 trecho("Catanduva", "Taquaritinga", 71.65, 13.2).
 trecho("Catanduva", "Vista Alegre do Alto", 47.129, 12.3).
+% trecho("Catanduva", "Araraquara", 115.002, 35.1).
 
 trecho("Tabapuã", "Catanduva", 26.531, 0.0).
 trecho("Tabapuã", "Palmares Paulista", 30.676, 0.0).
