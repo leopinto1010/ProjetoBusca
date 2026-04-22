@@ -1,7 +1,6 @@
-# caminho("Cidade Origem", "Cidade Destino", "Distância Real", "Distância em linha Reta", "Pedágio")
+% Regras ===================================================================================================
 
-
-caminho("Cidade Origem", "Cidade Destino", "Distância Real", "Distância em linha Reta", "Pedágio")
+% caminho("Cidade Origem", "Cidade Destino", "Distância Real", "Distância em linha Reta", "Pedágio")
 
 caminho("São José do Rio Preto", "José Bonifácio", 50.119, 41.33, 10.1).
 caminho("São José do Rio Preto", "Uchoa", 31.728, 26.45, 0.0).
@@ -72,3 +71,27 @@ caminho("Barrinha", "Ribeirão Preto", 38.498, 36.3, 9.1).
 caminho("Ribeirão Preto", "Dumont", 20.996, 18.65, 0.0).
 
 caminho("Dumont", "Pradópolis", 17.766, 16.79, 0.0).
+
+% Busca em Profundidade  =================================================================================================
+
+busca_em_profundidade(Origem, Destino, Caminho, DistanciaTotal, PedagioTotal) :-
+    busca_em_profundidade_aux(Origem, [Destino], Caminho, DistanciaTotal, PedagioTotal).
+
+busca_em_profundidade_aux(Origem, [Origem|Caminho], [Origem|Caminho], 0, 0).
+
+busca_em_profundidade_aux(Origem, [Atual|Caminho], CaminhoFinal, DistanciaTotal, PedagioTotal) :-
+    caminho(Proximo, Atual, DistanciaTrecho, _, PedagioTrecho),
+    not(membro(Proximo, [Atual|Caminho])),
+    busca_em_profundidade_aux(Origem, [Proximo, Atual|Caminho], CaminhoFinal, DistanciaParcial, PedagioParcial),
+
+    DistanciaTotal is DistanciaParcial + DistanciaTrecho,
+    PedagioTotal is PedagioParcial + PedagioTrecho.
+
+
+membro(X, [X|_]).
+membro(X, [_|T]) :-
+    membro(X, T).
+
+
+% Exemplo de uso =================================================================================================
+% ?- busca_em_profundidade("São José do Rio Preto", "Ribeirão Preto", Caminho, DistanciaTotal, PedagioTotal).
