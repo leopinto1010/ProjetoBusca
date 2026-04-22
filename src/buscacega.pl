@@ -1,8 +1,15 @@
+% Thiago de Castro Valverde 14609241
+% Leonardo Codeceira Goncalves Pinto 14588200
+% Leonardo SIlva Cardoso - 14588509
+% Gabriel dos Santos Alves - 14614032
+% Felipe de Oliveira Gomes 14613841
+% Alexandre Minoru Ishi Junior - 14555134
+% SSC0630 - Inteligência Artificial
+% Profa. Solange Oliveira Rezende
+% Trabalho 01
+% Busca Cega - Usando Busca em Profundidade Backward
 % busca_em_profundidade(Origem, Destino, CustoMedioKm, Caminho, DistanciaTotal, PedagioTotal, CustoTotal)
-% busca_em_profundidade("São José do Rio Preto", "Araraquara", CustoMedioKm, Caminho, DistanciaTotal, PedagioTotal, CustoTotal).
-% busca_em_profundidade("São José do Rio Preto", "Ribeirão Preto", 1.20, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal).
-
-
+% exemplo: busca_em_profundidade("São José do Rio Preto", "Ribeirão Preto", 1.20, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal).
 % Regras ===================================================================================================
 
 % caminho("Cidade Origem", "Cidade Destino", "Distância Real", "Distância em linha Reta", "Pedágio")
