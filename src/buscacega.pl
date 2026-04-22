@@ -1,3 +1,7 @@
+% busca_em_profundidade("São José do Rio Preto", "Araraquara", Caminho, DistanciaTotal, PedagioTotal).
+
+
+
 % Regras ===================================================================================================
 
 % caminho("Cidade Origem", "Cidade Destino", "Distância Real", "Distância em linha Reta", "Pedágio")
