@@ -9,8 +9,9 @@
 % Trabalho 01
 % Busca Heurística - A*
 % a_estrela("Origem", "Destino", CustoMedioKm, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal).
-% exemplo: a_estrela("São José do Rio Preto", "Ribeirão Preto", 1.20, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal).
-
+% exemplo: ?a_estrela("São José do Rio Preto", "Ribeirão Preto", 1.20, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal).
+%
+% Para rodar, utilize: https://swish.swi-prolog.org/
 % =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 %   DEFINIÇÃO DE REGRAS - TRECHO
 % =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-

@@ -9,7 +9,9 @@
 % Trabalho 01
 % Busca Cega - Usando Busca em Profundidade Backward
 % busca_em_profundidade(Origem, Destino, CustoMedioKm, Caminho, DistanciaTotal, PedagioTotal, CustoTotal)
-% exemplo: busca_em_profundidade("São José do Rio Preto", "Ribeirão Preto", 1.20, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal).
+% exemplo: ?busca_em_profundidade("São José do Rio Preto", "Ribeirão Preto", 1.20, Caminho, DistanciaTotal, PedagioTotal, CustoTotal).
+%
+% Para rodar, utilize: https://swish.swi-prolog.org/
 % Regras ===================================================================================================
 
 % caminho("Cidade Origem", "Cidade Destino", "Distância Real", "Distância em linha Reta", "Pedágio")
