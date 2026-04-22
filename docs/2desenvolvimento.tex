@@ -1,18 +1,22 @@
 % !TeX root = main.tex
 \section{Metodologia da Busca Cega: Em Profundidade}
 
+falar que foi escolhida pela natureza recursiva do prolog.
+
 \subsection{Regras em Prolog}
 
 % Adiciona código direto do repositório
 
-\lstinputlisting[
-    style=prologstyle,
-    caption={Implementação da Busca Cega (Profundidade)},
-    label={lst:buscacega}
-]{../src/buscacega.pl}
+% \lstinputlisting[
+%     style=prologstyle,
+%     caption={Implementação da Busca Cega (Profundidade)},
+%     label={lst:buscacega}
+% ]{../src/buscacega.pl}
 
 
 \section{Metodologia da Busca Informada: A*}
+
+orientação gemini + thiagão: Motivação e Vantagens (Ponto 4): Justifique que o A* foi escolhido por ser um algoritmo de busca ótima e completa. "Diferente da busca em profundidade, que para no primeiro caminho encontrado, o A* garante a solução de custo mínimo. Isso é crucial para o problema de rotas, onde a economia de combustível e pedágios justifica o processamento computacional adicional para encontrar o trajeto perfeito."Admissibilidade da Heurística (Ponto 5): Explique tecnicamente por que o algoritmo funciona. "Utilizamos a distância em linha reta entre as cidades como nossa função heurística $h(n)$. Esta função é estritamente admissível, pois a distância geométrica (reta) entre dois pontos é sempre menor ou igual à distância rodoviária real. Por nunca superestimar o custo para chegar ao objetivo, a admissibilidade garante que o A* convergirá para o caminho ótimo."
 
 \subsection{Regras em Prolog}
 
