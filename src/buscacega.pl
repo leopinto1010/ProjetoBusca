@@ -1,5 +1,6 @@
-% busca_em_profundidade("São José do Rio Preto", "Araraquara", Caminho, DistanciaTotal, PedagioTotal).
-
+% busca_em_profundidade(Origem, Destino, CustoMedioKm, Caminho, DistanciaTotal, PedagioTotal, CustoTotal)
+% busca_em_profundidade("São José do Rio Preto", "Araraquara", CustoMedioKm, Caminho, DistanciaTotal, PedagioTotal, CustoTotal).
+% busca_em_profundidade("São José do Rio Preto", "Ribeirão Preto", 1.20, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal).
 
 
 % Regras ===================================================================================================
@@ -78,8 +79,9 @@ caminho("Dumont", "Pradópolis", 17.766, 16.79, 0.0).
 
 % Busca em Profundidade  =================================================================================================
 
-busca_em_profundidade(Origem, Destino, Caminho, DistanciaTotal, PedagioTotal) :-
-    busca_em_profundidade_aux(Origem, [Destino], Caminho, DistanciaTotal, PedagioTotal).
+busca_em_profundidade(Origem, Destino, CustoMedioKm, Caminho, DistanciaTotal, PedagioTotal, CustoTotal) :-
+    busca_em_profundidade_aux(Origem, [Destino], Caminho, DistanciaTotal, PedagioTotal),
+    CustoTotal is (DistanciaTotal * CustoMedioKm) + PedagioTotal.
 
 busca_em_profundidade_aux(Origem, [Origem|Caminho], [Origem|Caminho], 0, 0).
 

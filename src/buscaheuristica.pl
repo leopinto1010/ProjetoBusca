@@ -3,8 +3,9 @@
 % SSC0630 - Inteligência Artificial
 % Profa. Solange Oliveira Rezende
 % Trabalho 01
-% Busca Heurística
-% exemplo: a_estrela("São José do Rio Preto", "Ribeirão Preto", 1.20, CaminhoFinal, CustoTotal).
+% Busca Heurístic
+% a_estrela("Origem", "Destino", CustoMedioKm, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal).
+% exemplo: a_estrela("São José do Rio Preto", "Ribeirão Preto", 1.20, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal).
 
 % =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 %   DEFINIÇÃO DE REGRAS - TRECHO
@@ -410,20 +411,18 @@ linha_reta("Dumont", "Ribeirão Preto", 18.65).
 linha_reta(Cidade, Cidade, 0). % garante que a distancia de uma mesma cidade para ela é 0
 % assim, não é necessário definir essas regras.
 
-
-
 %=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 %       A*
 %=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 
-% a_estrela("Origem", "Destino", CustoMedioKm, CaminhoFinal, CustoTotal).
-a_estrela(Origem, Destino, CustoMedioKm, CaminhoFinal, CustoTotal) :-
+% a_estrela("Origem", "Destino", CustoMedioKm, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal).
+a_estrela(Origem, Destino, CustoMedioKm, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal) :-
     % CH => custo instantaneo da funcao heuristica para um trecho
     funcao_heuristica(Origem, Destino, CustoMedioKm, CH), 
     CF is 0 + CH, 
     
-    % inicio de busca => expande cada cidade/nodo: nodo(CF, CG, CidadeAtual, CaminhoAteAqui)
-    busca([nodo(CF, 0, Origem, [Origem])], Destino, CustoMedioKm, [], CaminhoInvertido, CustoTotal),
+    % inicio de busca => expande cada cidade/nodo: nodo(CF, CG, DistAcumulada, PedagioAcumulado, CidadeAtual, CaminhoAteAqui)
+    busca([nodo(CF, 0, 0, 0, Origem, [Origem])], Destino, CustoMedioKm, [], CaminhoInvertido, DistanciaTotal, PedagioTotal, CustoTotal),
     
     % Inverte o caminho e joga na variavel CaminhoFinal esperada pelo usuario
     reverse(CaminhoInvertido, CaminhoFinal). 
@@ -431,20 +430,22 @@ a_estrela(Origem, Destino, CustoMedioKm, CaminhoFinal, CustoTotal) :-
 
 % CONDIÇÃO DE PARADA %=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 % se o primeiro elemento da fila (de menor CF) for o destino, termina
-busca([nodo(_, CG_Final, Destino, CaminhoAteAqui)| _], Destino, _, _, CaminhoAteAqui, CG_Final).
+busca([nodo(_, CG_Final, DistFinal, PedagioFinal, Destino, CaminhoAteAqui)| _], Destino, _, _, CaminhoAteAqui, DistFinal, PedagioFinal, CG_Final).
 
 
 % LOOP DE EXPANSÃO %=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-busca([nodo(_, CG, Atual, CaminhoAteAqui)|RestoFila], Destino, CustoMedioKm, Visitados, CaminhoFinal, CustoFinal):-
-    
-    % garante que um nodo ja visitado nao sera expandido (VÍRGULA AQUI EM VEZ DE PONTO)
+busca([nodo(_, CG, DistAcumulada, PedagioAcumulado, Atual, CaminhoAteAqui)|RestoFila], Destino, CustoMedioKm, Visitados, CaminhoFinal, DistFinal, PedagioFinal, CustoFinal):-
+
     not(pertence1(Atual, Visitados)), 
 
     % encontrar todos os vizinhos validos do nodo atual
     findall(
-        nodo(NovoCF, NovoCG, ProximaCidade, [ProximaCidade | CaminhoAteAqui]),
+        nodo(NovoCF, NovoCG, NovaDistAcumulada, NovoPedagioAcumulado, ProximaCidade, [ProximaCidade | CaminhoAteAqui]),
         (
-            % procura uma ligacao
+            % procura uma ligacao 
+            % (Nota: Se sua base de fatos for a mesma do código anterior, isso aqui 
+            % deveria ser caminho(Atual, ProximaCidade, DistReal, _, Pedagio). 
+            % Mude se necessário!)
             trecho(Atual, ProximaCidade, DistReal, Pedagio),
 
             not(pertence1(ProximaCidade, Visitados)), % o vizinho não pode já ter sido expandido
@@ -452,6 +453,10 @@ busca([nodo(_, CG, Atual, CaminhoAteAqui)|RestoFila], Destino, CustoMedioKm, Vis
 
             % calculo g(n): usa o CG passado pelo nodo Atual
             NovoCG is CG + (DistReal * CustoMedioKm) + Pedagio,
+
+            % => ALTERAÇÃO AQUI: Faltava instanciar as variáveis acumuladoras!
+            NovaDistAcumulada is DistAcumulada + DistReal,
+            NovoPedagioAcumulado is PedagioAcumulado + Pedagio,
 
             % calculo h(n)
             funcao_heuristica(ProximaCidade, Destino, CustoMedioKm, CH),
@@ -469,13 +474,13 @@ busca([nodo(_, CG, Atual, CaminhoAteAqui)|RestoFila], Destino, CustoMedioKm, Vis
     sort(FilaDesordenada, NovaFilaAbertos),
 
     % chamada recursiva
-    busca(NovaFilaAbertos, Destino, CustoMedioKm, [Atual | Visitados], CaminhoFinal, CustoFinal).
+    busca(NovaFilaAbertos, Destino, CustoMedioKm, [Atual | Visitados], CaminhoFinal, DistFinal, PedagioFinal, CustoFinal).
 
     % se atual ja estiver em visitados, ele falha na regra de cima e vem para cá
     % aqui, essa regra ignora atual e continua a busca passando apenas o restofila
-    busca([nodo(_, _, Atual, _)|RestoFila], Destino, CustoMedioKm, Visitados, CaminhoFinal, CustoFinal):-
+    busca([nodo(_, _, _, _, Atual, _)|RestoFila], Destino, CustoMedioKm, Visitados, CaminhoFinal, DistFinal, PedagioFinal, CustoFinal):-
     pertence1(Atual, Visitados),
-    busca(RestoFila, Destino, CustoMedioKm, Visitados, CaminhoFinal, CustoFinal).
+    busca(RestoFila, Destino, CustoMedioKm, Visitados, CaminhoFinal, DistFinal, PedagioFinal, CustoFinal).
 
 % FUNÇÃO HEURISTICA %=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 funcao_heuristica(Atual, Destino, CustoMedioKm, CH):-
