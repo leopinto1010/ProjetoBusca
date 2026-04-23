@@ -47,7 +47,7 @@ busca_em_profundidade_aux(Origem, [Atual|Caminho],
 
 O algoritmo A* é uma técnica de busca heurística usada para encontrar o melhor caminho entre dois pontos em um grafo. A ideia central é combinar duas informações: o custo real já percorrido e uma estimativa do custo que ainda falta para chegar ao destino.
 
-O algoritmo seleciona os estados a serem expandidos minimizando a função de avaliação $f(n) = g(n) + h(n)$. O primeiro componente, $g(n)$, representa o custo acumulado desde a origem até o nó atual (no seu caso, distância percorrida e pedágios). O segundo, $h(n)$, corresponde a uma estimativa do custo restante até o destino, normalmente baseada em uma heurística.
+O algoritmo seleciona os estados a serem expandidos minimizando a função de avaliação $f(n) = g(n) + h(n)$. O primeiro componente, $g(n)$, representa o custo acumulado desde a origem até o nó atual. O segundo, $h(n)$, corresponde a uma estimativa do custo restante até o destino, normalmente baseada em uma heurística.
 
 O algoritmo começa na cidade de origem, com custo acumulado zero. Em seguida, ele gera os vizinhos dessa cidade e calcula, para cada um, os valores de $g(n)$, $h(n)$ e $f(n)$. Os estados gerados são inseridos em uma fila de prioridade, ordenada pelo menor valor de $f(n)$. Isso significa que o próximo nó a ser explorado será sempre aquele que parece mais promissor naquele momento.
 
@@ -55,15 +55,13 @@ A cada iteração, o A* remove da fila o nó com \textbf{menor} $f(n)$ e o expan
 
 Esse processo continua até que o nó selecionado para expansão seja o destino. Nesse momento, o algoritmo cessa imediatamente, pois garante que o caminho encontrado é o de menor custo, desde que a heurística utilizada seja admissível.
 
-No cenário do problema de roteamento entre cidades, o algoritmo A* se mostra mais adequado do que outras estratégias de busca heurística porque combina, de forma equilibrada, o custo real já percorrido com uma estimativa consistente do custo restante até o destino. Enquanto outras buscas heurísticas podem se basear apenas na estimativa, o A* garante que tanto o histórico do caminho quanto a previsão futura sejam considerados simultaneamente. Isso reduz significativamente a chance de explorar rotas aparentemente promissoras, mas que se revelam caras no longo prazo. Além disso, quando a heurística utilizada é admissível (como a distância em linha reta no seu modelo) o A* mantém a garantia de optimalidade, ou seja, encontra o menor custo possível. 
+No cenário do problema de roteamento entre cidades, o algoritmo A* se mostra mais adequado do que outras estratégias de busca heurística porque combina, de forma equilibrada, o custo real já percorrido com uma estimativa consistente do custo restante até o destino. Enquanto outras buscas heurísticas podem se basear apenas na estimativa, o A* garante que tanto o histórico do caminho quanto a previsão futura sejam considerados simultaneamente. Isso reduz significativamente a chance de explorar rotas aparentemente promissoras, mas que se revelam caras no longo prazo. Além disso, quando a heurística utilizada é admissível o A* mantém a garantia de optimalidade, ou seja, encontra o menor custo possível. 
 
 Uma heurística é considerada admissível quando nunca superestima o custo real para alcançar o destino. Neste projeto, a distância em linha reta atende a essa propriedade, pois a distância rodoviária (que inclui curvas e desvios) nunca será inferior à métrica euclidiana entre as cidades. Isso assegura a otimalidade do A*, desde que os custos reais sejam corretamente calculados.
 
 Nesse contexto, para a modelagem do problema de roteamento, tomou-se como heurística a distância em linha reta entre o nó atual e o destino, e, como custo real, a soma do custo de percorrer o trecho real, acrescido do valor de pedágio. Assim, o A* consegue balancear a exploração de caminhos que já têm um custo acumulado baixo com aqueles que, embora ainda não tenham sido percorridos, parecem promissores por estarem mais próximos do destino.
 
 Em comparação com buscas cegas ou heurísticas menos estruturadas, ele também reduz o espaço de busca explorado, evitando expansões desnecessárias e tornando o processo mais eficiente em grafos grandes e densamente conectados como o de malha rodoviária apresentado.
-
-
 
 
 \subsection{Regras em Prolog}
