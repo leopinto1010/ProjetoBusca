@@ -42,6 +42,7 @@
 \usepackage{soul}
 \setlength{\intextsep}{1ex}
 \usepackage{caption}
+\usepackage{longtable}
 \usepackage{nameref}
 \usepackage{ragged2e}
 \usepackage{csquotes}
@@ -49,6 +50,20 @@
 \SetBlockEnvironment{quoting}
 \usepackage{indentfirst}
 \setlength{\parskip}{0.0cm}
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+    language=Prolog,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    breaklines=true,
+    frame=single
+}
+
 
 % --- AJUSTES DE LISTAS (CAIXA ALTA e TIMES) ---
 \addto\captionsbrazil{\renewcommand{\listfigurename}{\textbf{\fontfamily{ptm}\selectfont LISTA DE ILUSTRAÇÕES}}}
@@ -82,7 +97,7 @@
     \vspace{1.5cm}
     \textbf{SCC0630\\Profa. Dra. Solange Oliveira Rezende}\\
     \vspace{3.5cm}
-    {\fontsize{18pt}{22.5pt}\selectfont \textbf{Trabalho 1: Buscas}}\\
+    {\fontsize{18pt}{22.5pt}\selectfont \textbf{Trabalho 1\: Modelagem de Problema e Validação de Algoritmos de Busca}}\\
     \vspace{3.5cm}
     
     \noindent\textbf{DISCENTES:}\\
@@ -94,7 +109,7 @@
         \textbf{Gabriel dos Santos Alves} & \textbf{14614032} \\
         \textbf{Leonardo Codeceira Gonçalves Pinto} & \textbf{14588200} \\
         \textbf{Leonardo Silva Cardoso} & \textbf{14588509} \\
-        \textbf{Thiago de Castro Valverde} & \textbf{1460} \\
+        \textbf{Thiago de Castro Valverde} & \textbf{14609241} \\
     \end{tabular}
     
     \vfill
@@ -153,12 +168,12 @@
 \include{1introdução} 
 \include{2desenvolvimento}
 \include{3conclusao}
-\include{4imagens}
+\include{5apendices}
 
 % =============================================================================
 % ELEMENTOS PÓS-TEXTUAIS
 % =============================================================================
-\postextual
-\bibliography{referencias}
+%\postextual
+%\bibliography{referencias}
 
 \end{document}

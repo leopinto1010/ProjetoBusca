@@ -1,0 +1,80 @@
+\begin{apendices}
+
+    \section*{Apêndice: Matriz de Dados Rodoviários}
+
+    A tabela abaixo apresenta os dados extraídos da planilha de planejamento, entre cidades vizinhas, modelados no sistema para os algoritmos de busca. A distância em linha reta foi utilizada como heurística admissível para o algoritmo A*.
+
+    \begin{longtable}{llccc}
+    \caption{Conexões, distâncias e custos de pedágio entre cidades.} \label{tab:matriz-rodoviaria} \\
+    \toprule
+    \textbf{Cidade Origem} & \textbf{Cidade Destino} & \textbf{Dist. Real} & \textbf{Dist. Reta} & \textbf{Pedágio} \\
+    \textbf{} & \textbf{} & \textbf{(km)} & \textbf{(km)} & \textbf{(R\$)} \\
+    \midrule
+    \endfirsthead
+
+    \multicolumn{5}{c}{{\bfseries \tablename\ \thetable{} -- Continuação da página anterior}} \\
+    \toprule
+    \textbf{Cidade Origem} & \textbf{Cidade Destino} & \textbf{Dist. Real} & \textbf{Dist. Reta} & \textbf{Pedágio} \\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{5}{r}{{Continua na próxima página...}} \\
+    \bottomrule
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
+
+    São José do Rio Preto & José Bonifácio & 50,119 & 41,33 & 10,10 \\
+    São José do Rio Preto & Uchoa & 31,728 & 26,45 & 0,00 \\
+    São José do Rio Preto & Olímpia & 54,018 & 49,12 & 0,00 \\
+    José Bonifácio & Novo Horizonte & 71,656 & 65,51 & 0,00 \\
+    Uchoa & José Bonifácio & 75,343 & 52,90 & 10,10 \\
+    Uchoa & Novo Horizonte & 62,793 & 56,10 & 0,00 \\
+    Uchoa & Catanduva & 36,323 & 28,82 & 19,00 \\
+    Uchoa & Tabapuã & 18,826 & 15,11 & 4,10 \\
+    Olímpia & Tabapuã & 30,564 & 28,46 & 0,00 \\
+    Olímpia & Severínia & 17,860 & 13,60 & 0,00 \\
+    Novo Horizonte & Borborema & 25,517 & 23,46 & 0,00 \\
+    Catanduva & Itajobi & 22,549 & 21,66 & 0,00 \\
+    Catanduva & Matão & 86,659 & 81,75 & 13,20 \\
+    Catanduva & Taquaritinga & 71,650 & 56,43 & 13,20 \\
+    Catanduva & Vista Alegre do Alto & 47,129 & 35,92 & 12,30 \\
+    Tabapuã & Catanduva & 26,531 & 20,00 & 0,00 \\
+    Tabapuã & Palmares Paulista & 30,676 & 27,25 & 0,00 \\
+    Severínia & Tabapuã & 42,271 & 29,39 & 0,00 \\
+    Severínia & Palmares Paulista & 44,398 & 30,63 & 0,00 \\
+    Severínia & Bebedouro & 36,110 & 35,08 & 0,00 \\
+    Borborema & Ibitinga & 34,704 & 28,95 & 0,00 \\
+    Itajobi & Novo Horizonte & 27,337 & 23,95 & 0,00 \\
+    Matão & Ibitinga & 65,097 & 51,63 & 0,00 \\
+    Matão & Araraquara & 34,336 & 27,28 & 21,90 \\
+    Taquaritinga & Itápolis & 42,374 & 38,08 & 9,40 \\
+    Taquaritinga & Matão & 36,598 & 26,97 & 0,00 \\
+    Vista Alegre do Alto & Matão & 72,223 & 55,18 & 7,50 \\
+    Vista Alegre do Alto & Taquaritinga & 38,272 & 28,34 & 7,50 \\
+    Vista Alegre do Alto & Monte Alto & 20,206 & 17,14 & 7,50 \\
+    Palmares Paulista & Catanduva & 22,253 & 18,63 & 0,00 \\
+    Palmares Paulista & Vista Alegre do Alto & 27,046 & 20,50 & 12,30 \\
+    Bebedouro & Palmares Paulista & 39,651 & 36,32 & 12,30 \\
+    Bebedouro & Vista Alegre do Alto & 42,631 & 30,22 & 0,00 \\
+    Bebedouro & Jaboticabal & 44,483 & 40,25 & 9,80 \\
+    Bebedouro & Barrinha & 68,303 & 45,06 & 26,70 \\
+    Bebedouro & Ribeirão Preto & 81,174 & 75,66 & 20,70 \\
+    Ibitinga & Araraquara & 77,557 & 68,02 & 21,90 \\
+    Itápolis & Borborema & 35,822 & 27,22 & 0,00 \\
+    Itápolis & Ibitinga & 21,170 & 17,86 & 0,00 \\
+    Itápolis & Matão & 54,892 & 46,50 & 9,40 \\
+    Monte Alto & Taquaritinga & 24,814 & 15,12 & 0,00 \\
+    Monte Alto & Jaboticabal & 21,344 & 18,41 & 0,00 \\
+    Jaboticabal & Taquaritinga & 28,633 & 25,35 & 0,00 \\
+    Jaboticabal & Pradópolis & 29,651 & 28,17 & 0,00 \\
+    Barrinha & Jaboticabal & 19,462 & 18,07 & 16,90 \\
+    Barrinha & Ribeirão Preto & 38,498 & 36,30 & 9,10 \\
+    Ribeirão Preto & Dumont & 20,996 & 18,65 & 0,00 \\
+    Dumont & Pradópolis & 17,766 & 16,79 & 0,00 \\
+
+    \end{longtable}
+
+\end{apendices}

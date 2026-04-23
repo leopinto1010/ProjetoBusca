@@ -1,23 +1,195 @@
 % !TeX root = main.tex
-\section{Metodologia da Busca Cega: Em Profundidade}
+\section{Metodologia da Busca Cega: Em Profundidade \textit{Backwards}}
+
+A busca em profundidade \textit{backwards} é uma variação da busca em profundidade em que a exploração do grafo é iniciada a partir do destino. Em vez de avançar diretamente do nó inicial para os possíveis caminhos, o algoritmo começa no objetivo e tenta reconstruir a trajetória de forma regressiva, encadeando os nós predecessores até alcançar o estado inicial.
+
+Quando comparado com a busca em largura (BFS), essa abordagem pode ser mais vantajosa nesse contexto específico por alguns motivos. A BFS explora o grafo em camadas, visitando todos os vizinhos de uma profundidade antes de avançar. Isso garante o menor caminho em número de arestas, mas tem um custo alto de memória, pois precisa armazenar toda a fronteira de expansão simultaneamente. Em grafos grandes e densos, isso pode se tornar rapidamente inviável.
+
+Já a busca em profundidade \textit{backwards} mantém apenas o caminho atual e um conjunto de visitados, consumindo muito menos memória. Além disso, a opção por esta abordagem em detrimento da BFS justifica-se pela topologia do grafo e pela natureza do problema. Como o trecho principal selecionado envolve cidades dispostas nas extremidades do mapa, explorar todos os nós vizinhos a partir da origem levaria a uma expansão muito ampla. Assim, ao começar pelo destino, a busca pode se beneficiar de uma estrutura de conexões mais “convergente”, onde várias rotas levam a poucos nós finais. Isso reduz o fator de ramificação efetivo da busca, tornando a exploração mais direcionada.
+% q, como o problema de roteamento não depende necessariamente do menor número de cidades, mas sim do menor custo total (distância + pedágio), a BFS perde ainda mais relevância, já que ela não considera pesos. Nesse cenário, explorar profundamente caminhos promissores pode ser mais eficiente do que expandir uniformemente todos os níveis.
+
+No entanto, diferentemente da BFS em grafos não ponderados, a DFS não garante otimalidade, podendo retornar caminhos subótimos em grafos com custos heterogêneos. Ainda assim, no contexto do problema de um grafo de um mapa rodoviário com múltiplas conexões e interesse em um caminho viável com baixo custo, a busca em profundidade \textit{backwards} se mostra mais leve e mais eficiente em termos de memória do que a busca em largura, especialmente quando combinada com controle de ciclos.
+
+Destaca-se ainda que, o desempenho da busca em profundidade \textit{backwards} depende fortemente da ordem de definição dos fatos e regras em Prolog, bem como da estrutura do grafo. Assim, a ordem seguida pautou o trecho de São José do Rio Preto a Ribeirão Preto como foco principal.
 
 \subsection{Regras em Prolog}
 
-Escreva o desenvolvimento aqui.
+\begin{lstlisting}
+% Busca em Profundidade
+
+busca_em_profundidade(Origem, Destino, CustoMedioKm, Caminho, 
+                      DistanciaTotal, PedagioTotal, CustoTotal) :-
+    busca_em_profundidade_aux(Origem, [Destino], Caminho, 
+                              DistanciaTotal, PedagioTotal),
+    CustoTotal is (DistanciaTotal * CustoMedioKm) + PedagioTotal.
+
+busca_em_profundidade_aux(Origem, [Origem|Caminho], 
+                          [Origem|Caminho], 0, 0).
+
+busca_em_profundidade_aux(Origem, [Atual|Caminho], 
+                          CaminhoFinal, DistanciaTotal, PedagioTotal) :-
+    caminho(Proximo, Atual, DistanciaTrecho, _, PedagioTrecho),
+
+    not(membro(Proximo, [Atual|Caminho])),
+
+    busca_em_profundidade_aux(Origem, 
+                              [Proximo, Atual|Caminho], 
+                              CaminhoFinal, 
+                              DistanciaParcial, 
+                              PedagioParcial),
+
+    DistanciaTotal is DistanciaParcial + DistanciaTrecho,
+    PedagioTotal is PedagioParcial + PedagioTrecho.
+\end{lstlisting}
+
 
 \section{Metodologia da Busca Informada: A*}
 
+O algoritmo A* é uma técnica de busca heurística usada para encontrar o melhor caminho entre dois pontos em um grafo. A ideia central é combinar duas informações: o custo real já percorrido e uma estimativa do custo que ainda falta para chegar ao destino.
+
+O algoritmo seleciona os estados a serem expandidos minimizando a função de avaliação $f(n) = g(n) + h(n)$. O primeiro componente, $g(n)$, representa o custo acumulado desde a origem até o nó atual (no seu caso, distância percorrida e pedágios). O segundo, $h(n)$, corresponde a uma estimativa do custo restante até o destino, normalmente baseada em uma heurística.
+
+O algoritmo começa na cidade de origem, com custo acumulado zero. Em seguida, ele gera os vizinhos dessa cidade e calcula, para cada um, os valores de $g(n)$, $h(n)$ e $f(n)$. Os estados gerados são inseridos em uma fila de prioridade, ordenada pelo menor valor de $f(n)$. Isso significa que o próximo nó a ser explorado será sempre aquele que parece mais promissor naquele momento.
+
+A cada iteração, o A* remove da fila o nó com \textbf{menor} $f(n)$ e o expande, ou seja, gera seus vizinhos. Para cada vizinho, ele atualiza os custos acumulados, calcula a heurística e insere o novo estado na fila. O algoritmo também mantém controle dos nós já visitados para evitar ciclos e caminhos redundantes.
+
+Esse processo continua até que o nó selecionado para expansão seja o destino. Nesse momento, o algoritmo cessa imediatamente, pois garante que o caminho encontrado é o de menor custo, desde que a heurística utilizada seja admissível.
+
+No cenário do problema de roteamento entre cidades, o algoritmo A* se mostra mais adequado do que outras estratégias de busca heurística porque combina, de forma equilibrada, o custo real já percorrido com uma estimativa consistente do custo restante até o destino. Enquanto outras buscas heurísticas podem se basear apenas na estimativa, o A* garante que tanto o histórico do caminho quanto a previsão futura sejam considerados simultaneamente. Isso reduz significativamente a chance de explorar rotas aparentemente promissoras, mas que se revelam caras no longo prazo. Além disso, quando a heurística utilizada é admissível (como a distância em linha reta no seu modelo) o A* mantém a garantia de optimalidade, ou seja, encontra o menor custo possível. 
+
+Uma heurística é considerada admissível quando nunca superestima o custo real para alcançar o destino. Neste projeto, a distância em linha reta atende a essa propriedade, pois a distância rodoviária (que inclui curvas e desvios) nunca será inferior à métrica euclidiana entre as cidades. Isso assegura a otimalidade do A*, desde que os custos reais sejam corretamente calculados.
+
+Nesse contexto, para a modelagem do problema de roteamento, tomou-se como heurística a distância em linha reta entre o nó atual e o destino, e, como custo real, a soma do custo de percorrer o trecho real, acrescido do valor de pedágio. Assim, o A* consegue balancear a exploração de caminhos que já têm um custo acumulado baixo com aqueles que, embora ainda não tenham sido percorridos, parecem promissores por estarem mais próximos do destino.
+
+Em comparação com buscas cegas ou heurísticas menos estruturadas, ele também reduz o espaço de busca explorado, evitando expansões desnecessárias e tornando o processo mais eficiente em grafos grandes e densamente conectados como o de malha rodoviária apresentado.
+
+
+
+
 \subsection{Regras em Prolog}
 
-Escreva o desenvolvimento aqui.
+\begin{lstlisting}
+%=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+%       A*
+%=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 
+% a_estrela("Origem", "Destino", CustoMedioKm, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal).
+a_estrela(Origem, Destino, CustoMedioKm, CaminhoFinal, DistanciaTotal, PedagioTotal, CustoTotal) :-
+    funcao_heuristica(Origem, Destino, CustoMedioKm, CH), 
+    CF is 0 + CH, 
+    
+    busca([nodo(CF, 0, 0, 0, Origem, [Origem])], Destino, CustoMedioKm, [], CaminhoInvertido, DistanciaTotal, PedagioTotal, CustoTotal),
+    
+    reverse(CaminhoInvertido, CaminhoFinal). 
+
+% CONDICAO DE PARADA
+busca([nodo(_, CG_Final, DistFinal, PedagioFinal, Destino, CaminhoAteAqui)| _], 
+      Destino, _, _, CaminhoAteAqui, DistFinal, PedagioFinal, CG_Final).
+
+% LOOP DE EXPANSAO
+busca([nodo(_, CG, DistAcumulada, PedagioAcumulado, Atual, CaminhoAteAqui)|RestoFila], 
+      Destino, CustoMedioKm, Visitados, CaminhoFinal, DistFinal, PedagioFinal, CustoFinal):-
+
+    not(pertence1(Atual, Visitados)), 
+
+    findall(
+        nodo(NovoCF, NovoCG, NovaDistAcumulada, NovoPedagioAcumulado, ProximaCidade, 
+             [ProximaCidade | CaminhoAteAqui]),
+        (
+            trecho(Atual, ProximaCidade, DistReal, Pedagio),
+
+            not(pertence1(ProximaCidade, Visitados)),
+            not(pertence1(ProximaCidade, CaminhoAteAqui)),
+
+            NovoCG is CG + (DistReal * CustoMedioKm) + Pedagio,
+
+            NovaDistAcumulada is DistAcumulada + DistReal,
+            NovoPedagioAcumulado is PedagioAcumulado + Pedagio,
+
+            funcao_heuristica(ProximaCidade, Destino, CustoMedioKm, CH),
+
+            NovoCF is NovoCG + CH
+        ),
+        Vizinhos
+    ),
+
+    append(RestoFila, Vizinhos, FilaDesordenada),
+    sort(FilaDesordenada, NovaFilaAbertos),
+
+    busca(NovaFilaAbertos, Destino, CustoMedioKm, 
+          [Atual | Visitados], CaminhoFinal, DistFinal, PedagioFinal, CustoFinal).
+
+% Caso o no ja tenha sido visitado
+busca([nodo(_, _, _, _, Atual, _)|RestoFila], Destino, CustoMedioKm, Visitados, 
+      CaminhoFinal, DistFinal, PedagioFinal, CustoFinal):-
+
+    pertence1(Atual, Visitados),
+    busca(RestoFila, Destino, CustoMedioKm, Visitados, 
+          CaminhoFinal, DistFinal, PedagioFinal, CustoFinal).
+
+% FUNCAO HEURISTICA
+funcao_heuristica(Atual, Destino, CustoMedioKm, CH):-
+    linha_reta(Atual, Destino, DistReta),
+    CH is DistReta * CustoMedioKm.
+
+funcao_heuristica(Destino, Destino, _, 0).
+\end{lstlisting}
 
 \section{Validação da Solução}
 
-Discorrer sobre como os algoritmos fazem o que foi esperado
+A validação das soluções desenvolvidas foi realizada por meio da execução de casos de teste, comparando o comportamento e os resultados da Busca em Profundidade Backwards e do algoritmo $A^{*}$ em rotas idênticas, visando ratificar a corretude e a consistência dos algoritmos implementados. O algoritmo executou conforme o esperado ao conseguir conectar a origem ao destino em todos os testes, utilizando a estrutura de verificação de lista de Visitados para impedir ciclos infinitos na malha rodoviária. 
+
+Nos casos de teste exibidos no item 5 do relatório, 6 imagens são testadas, 3 para cada tipo de busca. É possível ver o resultado das execuções:
+\begin{itemize}
+    \item \textbf{Trajeto São José do Rio Preto a Ribeirão Preto:} Ambos os algoritmos retornaram o mesmo caminho e o mesmo custo total. Isso demonstra que, em trechos onde a rota principal é muito direta ou não há ramificações significativamente mais baratas, a busca em profundidade convergiu para a solução ótima.
+    \item \textbf{Trajeto São José do Rio Preto a Matão:} Resultados similares entre a busca de profundidade e o algoritmo A*.
+    \item \textbf{Trajeto Uchoa a Araraquara:} Resultados similares, nos quais o A* novamente demonstrou superioridade em relação à busca cega, encontrando rotas com menor custo financeiro.
+\end{itemize}
 
 \section{Casos de Teste}
 
-\section{Como Executar o Código}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Imagens - Casos Teste/BuscaCega1.png}
+    \caption{Execução do algoritmo de busca em profundidade \textit{backwards} do trajeto de São José do Rio Preto a Ribeirão Preto}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Imagens - Casos Teste/BuscaCega2.png}
+    \caption{Execução do algoritmo de busca em profundidade \textit{backwards} do trajeto de São José do Rio Preto a Matão}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Imagens - Casos Teste/BuscaCega3.png}
+    \caption{Execução do algoritmo de busca em profundidade \textit{backwards} do trajeto de Uchoa a  Araraquara}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Imagens - Casos Teste/BuscaHeu1.png}
+    \caption{Execução do algoritmo A* do trajeto de São José do Rio Preto a Ribeirão Preto}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Imagens - Casos Teste/BuscaHeu2.png}
+    \caption{Execução do algoritmo A* do trajeto de São José do Rio Preto a Matão}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Imagens - Casos Teste/BuscaHeu3.png}
+    \caption{Execução do algoritmo A* do trajeto de Uchoa a Araraquara}
+    \label{fig:placeholder}
+\end{figure}
+
+
 
 
