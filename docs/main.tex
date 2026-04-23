@@ -32,65 +32,6 @@
 \renewcommand{\ABNTEXsubsectionfont}{\rmfamily\bfseries}
 \renewcommand{\ABNTEXsubsubsectionfont}{\rmfamily\bfseries}
 
-
-
-
-% ADIÇÕES PARA ESSE TRABALHO:
-
-\usepackage{listingsutf8}
-\usepackage{xcolor}
-
-% Definição de cores
-\definecolor{codegreen}{rgb}{0,0.6,0}
-\definecolor{codegray}{rgb}{0.5,0.5,0.5}
-\definecolor{codepurple}{rgb}{0.58,0,0.82}
-\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
-
-% Estilo personalizado para Prolog
-\lstdefinestyle{prologstyle}{
-    % backgroundcolor=\color{backcolour},   
-    commentstyle=\color{codegreen},
-    keywordstyle=\color{blue},
-    numberstyle=\tiny\color{codegray},
-    stringstyle=\color{codepurple},
-    basicstyle=\ttfamily\small,
-    breakatwhitespace=true,         
-    breaklines=true,                 
-    captionpos=b,                    
-    keepspaces=true,                 
-    numbers=left,                    
-    numbersep=5pt,                  
-    showspaces=false,                
-    showstringspaces=false,
-    showtabs=false,                  
-    tabsize=2,
-    frame=single,
-    language=Prolog
-}
-
-\lstset{
-    extendedchars=true,
-    inputencoding=utf8,
-    literate=
-      {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
-      {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
-      {à}{{\`a}}1 {è}{{\`e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
-      {ã}{{\~a}}1 {õ}{{\~o}}1 {Ã}{{\~A}}1 {Õ}{{\~O}}1
-      {â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
-      {ç}{{\c c}}1 {Ç}{{\c C}}1,
-}
-
-
-\usepackage{booktabs}   % Para as linhas toprule, midrule, bottomrule
-\usepackage{longtable}  % Para o ambiente longtable
-\usepackage{calc}       % Ajuda no cálculo de colunas
-
-% -- até aqui
-
-
-
-
-
 \usepackage{pdfpages}
 \usepackage{minted}
 \usepackage[utf8]{inputenc}
@@ -108,6 +49,20 @@
 \SetBlockEnvironment{quoting}
 \usepackage{indentfirst}
 \setlength{\parskip}{0.0cm}
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+    language=Prolog,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    breaklines=true,
+    frame=single
+}
+
 
 % --- AJUSTES DE LISTAS (CAIXA ALTA e TIMES) ---
 \addto\captionsbrazil{\renewcommand{\listfigurename}{\textbf{\fontfamily{ptm}\selectfont LISTA DE ILUSTRAÇÕES}}}
@@ -141,7 +96,7 @@
     \vspace{1.5cm}
     \textbf{SCC0630\\Profa. Dra. Solange Oliveira Rezende}\\
     \vspace{3.5cm}
-    {\fontsize{18pt}{22.5pt}\selectfont \textbf{Trabalho 1: Buscas}}\\
+    {\fontsize{18pt}{22.5pt}\selectfont \textbf{Trabalho 1\: Modelagem de Problema e Validação de Algoritmos de Busca}}\\
     \vspace{3.5cm}
     
     \noindent\textbf{DISCENTES:}\\
@@ -212,14 +167,12 @@
 \include{1introdução} 
 \include{2desenvolvimento}
 \include{3conclusao}
-\include{4imagens}
-
 \include{5apendices}
 
 % =============================================================================
 % ELEMENTOS PÓS-TEXTUAIS
 % =============================================================================
-\postextual
-\bibliography{referencias}
+%\postextual
+%\bibliography{referencias}
 
 \end{document}

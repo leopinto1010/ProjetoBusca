@@ -2,15 +2,32 @@
 \section{Introdução}
 
 
+\subsubsection{Problema de planejamento de rotas}
+A problemática envolvendo o planejamento de rotas é um exemplo clássico de aplicação de algoritmos de busca em Inteligência Artificial, visto que a explosão combinatória de rotas impõe um desafio à definição de estratégias eficientes para encontrar um caminho mais curto ou mais barato entre duas localizações. Isso se deve ao fato de que o número de rotas possíveis é alto, e os fatores a serem considerados na modelagem podem variar, como distância, tempo de viagem, custo de combustível, tarifas de pedágio, entre outros. Atualmente, existem diversos nichos de mercado que propõem soluções para este tipo de problema, como aplicativos de navegação (\textit{Google Maps}, \textit{Waze}, entre outros) e sistemas de logística para empresas de transporte e entrega (\textit{Mercado Livre}, \textit{IFood}, \textit{Uber}, entre outros). 
 
-\subsection{Problema}
+\subsection{Escopo definido}
+
+Sendo assim, dada a relevância desse tema, e considerando a alta aplicabilidade dos recursos e fenômenos estudados em Inteligência Artificial, definiu-se como escopo deste trabalho a modelagem e implementação de algoritmos de busca aplicados à otimização de trajetos rodoviários. Dessa forma, tem-se que o problema central abordado consiste em encontrar rotas em um mapa rodoviário, mostrado na imagem abaixo, que conectem uma cidade de origem a uma cidade de destino (no caso, modelamos um trecho envolvendo 24 cidades ao redor de São José de Rio Preto e Ribeirão Preto, usadas como referências para o projeto). 
+
+A atividade desenvolvida exige o cálculo de trajetos viáveis considerando um custo total. Este custo é dinâmico e calculado a partir da distância do trecho percorrida multiplicada por um custo médio por quilômetro, somada às tarifas de pedágio existentes ao longo do caminho. Nesse sentido, definiu-se como objetivo avaliar a rota de menor custo monetário, assim, métricas envolvidas como distância e valor de pedágio foram consideradas e traduzidas em uma moeda (real) para a comparação entre as rotas.
 
 
-
-\subsubsection{Justificativa}
-Escreva a subsubseção aqui.
+\begin{figure}[H]
+    \centering
+    \caption{Trajetos mapeados}
+    \label{fig:placeholder}
+    \includegraphics[width=0.8\linewidth]{Imagens - Casos Teste/mapa.jpeg}
+\end{figure}
 
 \subsubsection{Modelagem}
 
-Mencionar que os dados (distâncias reais, distâncias em linhas retas e pedágios) foram extraídos de uma planilha de planejamento rodoviário (está no apendice) obtida através de script no google maps...
-Explicar que as regras de conexão entre cidades foram organizadas seguindo a rota principal de rio preto pra ribeirao, modeladas em Prolog, e que os algoritmos de busca cega e informada foram implementados utilizando essas regras.
+O problema foi modelado computacionalmente por meio de uma estrutura de grafos, na qual os nós representam as cidades e as arestas correspondem aos segmentos rodoviários que as conectam, com pesos definidos pela distância real e pelo valor de pedágio. A base de conhecimento e as regras de transição de estados foram implementadas na linguagem de programação lógica \textit{Prolog}.
+
+Para a extração fidedigna de dados geográficos e automação dos cálculos, integrou-se a \textit{Routes API (v2)} do Google Maps, integrada às planilhas Google Sheets via Google Apps Scripts. Ela foi utilizada para a montagem de 3 tabelas, que serviram de base para a definição dos fatos e regras em Prolog.
+\begin{enumerate}
+    \item \textbf{Tabela 1:} Matriz de cidades e distâncias reais (rodoviária) entre elas.
+    \item \textbf{Tabela 2:} Matriz de cidades e custo de pedágio entre elas.
+    \item \textbf{Tabela 3:} Matriz de cidades e distância em linha reta entre elas.
+\end{enumerate}
+
+Ademais, estruturou-se uma quarta tabela, que foi utilizada para a definição de quais seriam os caminhos diretos considerados entre as cidades, ou seja, quais seriam as arestas do grafo. Esta tabela foi estruturada a partir de inspeção visual do mapa obtido pelo Google Maps. Assim, a definição dos caminhos diretos foi arbitrária e, em alguns casos, pode apresentar simplificações em relação à malha real, contudo, mostra-se robusta para a estruturação da base de fatos e validação dos algoritmos.
