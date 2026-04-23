@@ -534,9 +534,6 @@ busca([nodo(_, CG, DistAcumulada, PedagioAcumulado, Atual, CaminhoAteAqui)|Resto
         nodo(NovoCF, NovoCG, NovaDistAcumulada, NovoPedagioAcumulado, ProximaCidade, [ProximaCidade | CaminhoAteAqui]),
         (
             % procura uma ligacao 
-            % (Nota: Se sua base de fatos for a mesma do código anterior, isso aqui 
-            % deveria ser caminho(Atual, ProximaCidade, DistReal, _, Pedagio). 
-            % Mude se necessário!)
             trecho(Atual, ProximaCidade, DistReal, Pedagio),
 
             not(pertence1(ProximaCidade, Visitados)), % o vizinho não pode já ter sido expandido
@@ -545,7 +542,6 @@ busca([nodo(_, CG, DistAcumulada, PedagioAcumulado, Atual, CaminhoAteAqui)|Resto
             % calculo g(n): usa o CG passado pelo nodo Atual
             NovoCG is CG + (DistReal * CustoMedioKm) + Pedagio,
 
-            % => ALTERAÇÃO AQUI: Faltava instanciar as variáveis acumuladoras!
             NovaDistAcumulada is DistAcumulada + DistReal,
             NovoPedagioAcumulado is PedagioAcumulado + Pedagio,
 
